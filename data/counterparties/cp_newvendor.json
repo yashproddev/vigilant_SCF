@@ -1,0 +1,63 @@
+{
+  "id": "cp_newvendor",
+  "type": "supplier",
+  "legalName": "NewVendor Logistics Co",
+  "shortName": "NewVendor",
+  "pan": "AAJCN9999Q",
+  "gstin": "07AAJCN9999Q1ZX",
+  "cin": "U63010DL2024PTC987654",
+  "sector": "Logistics",
+  "region": "Delhi NCR",
+  "relationshipStartDate": "2026-03-01",
+  "invitedAt": "2026-04-10T09:15:00Z",
+  "invitedBy": "user_yash",
+  "status": "evaluated",
+  "metadata": {
+    "onboardingStage": true
+  },
+  "commercialSupplier": {
+    "currentAP": 2200000,
+    "trailing12MonthSpend": 0,
+    "paymentTermsDays": 30,
+    "spendBreakdown": [
+      {
+        "category": "Inbound freight",
+        "department": "Logistics",
+        "amount": 1400000
+      },
+      {
+        "category": "Last-mile delivery",
+        "department": "Logistics",
+        "amount": 800000
+      }
+    ]
+  },
+  "inputs": {
+    "revenue_growth_trend": 0.08,
+    "ebitda_margin_trend": 0.06,
+    "leverage": 2.4,
+    "working_capital": 1.4,
+    "gst_defaults": 0,
+    "mca_compliance": 90,
+    "nclt_exposure": 0,
+    "alternatives_availability": 2,
+    "environmental_compliance": 2,
+    "social_risk": 0,
+    "governance_quality": 70,
+    "regulatory_violations": 0,
+    "industry_cyclicality": 3,
+    "commodity_exposure": 2,
+    "negative_news": 0,
+    "rating_downgrade": 0,
+    "auditor_resignation": 0,
+    "delivery_delays": null,
+    "order_fulfillment_rate": null,
+    "capacity_dependency": 4,
+    "procurement_concentration": null,
+    "responsiveness_tat": null,
+    "communication_quality": null,
+    "issue_resolution_efficiency": null,
+    "contract_adherence": null,
+    "dispute_frequency": null
+  }
+}

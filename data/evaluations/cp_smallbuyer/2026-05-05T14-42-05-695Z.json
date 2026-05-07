@@ -1,0 +1,415 @@
+{
+  "id": "ev_1777992125695",
+  "counterpartyId": "cp_smallbuyer",
+  "framework": "customer-recurrent",
+  "evaluatedAt": "2026-05-05T14:42:05.695Z",
+  "overallScore": 36,
+  "rating": "BB",
+  "ratingColor": "medium-low",
+  "actionTier": "speculative",
+  "actionTierLabel": "Speculative",
+  "coveragePct": 1,
+  "confidenceTier": "high",
+  "coldStart": false,
+  "buckets": [
+    {
+      "id": "payment_behavior",
+      "name": "Payment Behavior",
+      "weight": 0.32,
+      "effectiveWeight": 0.32,
+      "score": 20,
+      "subBuckets": [
+        {
+          "id": "dso_trend",
+          "name": "DSO trend (days sales outstanding)",
+          "weight": 0.1,
+          "unit": "days",
+          "direction": "lower_better",
+          "rawValue": 88,
+          "subScore": 40,
+          "available": true,
+          "rubricExplanation": "Band 60 < 90 → score 40 (raw 88)"
+        },
+        {
+          "id": "invoice_aging",
+          "name": "Invoice aging (% > 60 days)",
+          "weight": 0.1,
+          "unit": "% of invoices > 60 days old",
+          "direction": "lower_better",
+          "rawValue": 0.34,
+          "subScore": 10,
+          "available": true,
+          "rubricExplanation": "Band 0.3 < +∞ → score 10 (raw 0.34)"
+        },
+        {
+          "id": "payment_delays_frequency",
+          "name": "Payment delays frequency",
+          "weight": 0.07,
+          "unit": "% of invoices delayed",
+          "direction": "lower_better",
+          "rawValue": 0.55,
+          "subScore": 10,
+          "available": true,
+          "rubricExplanation": "Band 0.5 < +∞ → score 10 (raw 0.55)"
+        },
+        {
+          "id": "cheque_bounce",
+          "name": "Cheque bounce / failed payments",
+          "weight": 0.05,
+          "unit": "events in 12mo",
+          "direction": "lower_better",
+          "rawValue": 2,
+          "subScore": 15,
+          "available": true,
+          "rubricExplanation": "Band 1 < +∞ → score 15 (raw 2)"
+        }
+      ]
+    },
+    {
+      "id": "financial_strength",
+      "name": "Financial Strength",
+      "weight": 0.18,
+      "effectiveWeight": 0.18,
+      "score": 33,
+      "subBuckets": [
+        {
+          "id": "revenue_trend",
+          "name": "Revenue trend",
+          "weight": 0.06,
+          "unit": "% YoY",
+          "direction": "higher_better",
+          "rawValue": -0.08,
+          "subScore": 30,
+          "available": true,
+          "rubricExplanation": "Linear scale -0.2–0.2 → score 30 (raw -0.08)"
+        },
+        {
+          "id": "profitability",
+          "name": "Profitability (EBITDA / PAT margin)",
+          "weight": 0.06,
+          "unit": "% margin",
+          "direction": "higher_better",
+          "rawValue": 0.02,
+          "subScore": 30,
+          "available": true,
+          "rubricExplanation": "Band 0 < 0.05 → score 30 (raw 0.02)"
+        },
+        {
+          "id": "liquidity",
+          "name": "Liquidity / cash flow (current ratio)",
+          "weight": 0.06,
+          "unit": "current ratio",
+          "direction": "higher_better",
+          "rawValue": 1.05,
+          "subScore": 40,
+          "available": true,
+          "rubricExplanation": "Band 1 < 1.2 → score 40 (raw 1.05)"
+        }
+      ]
+    },
+    {
+      "id": "exposure_risk",
+      "name": "Exposure Risk",
+      "weight": 0.1,
+      "effectiveWeight": 0.1,
+      "score": 90,
+      "subBuckets": [
+        {
+          "id": "revenue_concentration",
+          "name": "% revenue concentration",
+          "weight": 0.06,
+          "unit": "% of total revenue from this customer",
+          "direction": "lower_better",
+          "rawValue": 0.08,
+          "subScore": 100,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0.1 → score 100 (raw 0.08)"
+        },
+        {
+          "id": "dependency_criticality",
+          "name": "Dependency criticality",
+          "weight": 0.04,
+          "unit": "1–5",
+          "direction": "lower_better",
+          "rawValue": 2,
+          "subScore": 75,
+          "available": true,
+          "rubricExplanation": "Linear scale 5–1 → score 75 (raw 2)"
+        }
+      ]
+    },
+    {
+      "id": "compliance_legal",
+      "name": "Compliance & Legal",
+      "weight": 0.1,
+      "effectiveWeight": 0.1,
+      "score": 40,
+      "subBuckets": [
+        {
+          "id": "gst_defaults",
+          "name": "GST defaults",
+          "weight": 0.04,
+          "unit": "defaults in 12mo",
+          "direction": "lower_better",
+          "rawValue": 2,
+          "subScore": 40,
+          "available": true,
+          "rubricExplanation": "Band 1 < 2 → score 40 (raw 2)"
+        },
+        {
+          "id": "nclt_litigation",
+          "name": "Litigation / NCLT",
+          "weight": 0.06,
+          "unit": "active cases",
+          "direction": "lower_better",
+          "rawValue": 1,
+          "subScore": 40,
+          "available": true,
+          "rubricExplanation": "Band 0 < 1 → score 40 (raw 1)"
+        }
+      ]
+    },
+    {
+      "id": "behavioral_relationship",
+      "name": "Behavioral & Relationship",
+      "weight": 0.1,
+      "effectiveWeight": 0.1,
+      "score": 23,
+      "subBuckets": [
+        {
+          "id": "payment_intent_pattern",
+          "name": "Payment intent pattern",
+          "weight": 0.04,
+          "unit": "0–100 internal score",
+          "direction": "higher_better",
+          "rawValue": 35,
+          "subScore": 35,
+          "available": true,
+          "rubricExplanation": "Linear scale 0–100 → score 35 (raw 35)"
+        },
+        {
+          "id": "responsiveness_followups",
+          "name": "Responsiveness to follow-ups",
+          "weight": 0.02,
+          "unit": "% responded within 48h",
+          "direction": "higher_better",
+          "rawValue": 0.42,
+          "subScore": 10,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0.5 → score 10 (raw 0.42)"
+        },
+        {
+          "id": "negotiation_behavior",
+          "name": "Negotiation behavior",
+          "weight": 0.01,
+          "unit": "1–5",
+          "direction": "higher_better",
+          "rawValue": 2,
+          "subScore": 25,
+          "available": true,
+          "rubricExplanation": "Linear scale 1–5 → score 25 (raw 2)"
+        },
+        {
+          "id": "dispute_frequency",
+          "name": "Dispute frequency",
+          "weight": 0.02,
+          "unit": "disputes/year",
+          "direction": "lower_better",
+          "rawValue": 3,
+          "subScore": 10,
+          "available": true,
+          "rubricExplanation": "Band 2 < +∞ → score 10 (raw 3)"
+        },
+        {
+          "id": "transparency",
+          "name": "Transparency",
+          "weight": 0.01,
+          "unit": "1–5",
+          "direction": "higher_better",
+          "rawValue": 2,
+          "subScore": 25,
+          "available": true,
+          "rubricExplanation": "Linear scale 1–5 → score 25 (raw 2)"
+        }
+      ]
+    },
+    {
+      "id": "esg",
+      "name": "ESG & Sustainability",
+      "weight": 0.05,
+      "effectiveWeight": 0.05,
+      "score": 49,
+      "subBuckets": [
+        {
+          "id": "governance_quality",
+          "name": "Governance quality",
+          "weight": 0.02,
+          "unit": "0–100",
+          "direction": "higher_better",
+          "rawValue": 48,
+          "subScore": 48,
+          "available": true,
+          "rubricExplanation": "Linear scale 0–100 → score 48 (raw 48)"
+        },
+        {
+          "id": "regulatory_violations",
+          "name": "Regulatory violations",
+          "weight": 0.03,
+          "unit": "violations in 12mo",
+          "direction": "lower_better",
+          "rawValue": 1,
+          "subScore": 50,
+          "available": true,
+          "rubricExplanation": "Band 0 < 1 → score 50 (raw 1)"
+        }
+      ]
+    },
+    {
+      "id": "market_industry",
+      "name": "Market & Industry",
+      "weight": 0.05,
+      "effectiveWeight": 0.05,
+      "score": 25,
+      "subBuckets": [
+        {
+          "id": "industry_downturn",
+          "name": "Industry downturn risk",
+          "weight": 0.05,
+          "unit": "1–5",
+          "direction": "lower_better",
+          "rawValue": 4,
+          "subScore": 25,
+          "available": true,
+          "rubricExplanation": "Linear scale 5–1 → score 25 (raw 4)"
+        }
+      ]
+    },
+    {
+      "id": "early_warning_signals",
+      "name": "Early Warning Signals",
+      "weight": 0.1,
+      "effectiveWeight": 0.1,
+      "score": 50,
+      "subBuckets": [
+        {
+          "id": "negative_news",
+          "name": "Negative news sentiment",
+          "weight": 0.0375,
+          "unit": "negative articles last 90d",
+          "direction": "lower_better",
+          "rawValue": 4,
+          "subScore": 40,
+          "available": true,
+          "rubricExplanation": "Band 2 < 5 → score 40 (raw 4)"
+        },
+        {
+          "id": "rating_change_delta",
+          "name": "Rating change (Δ only, last 12mo)",
+          "weight": 0.0375,
+          "unit": "absolute notches changed",
+          "direction": "lower_better",
+          "rawValue": 1,
+          "subScore": 60,
+          "available": true,
+          "rubricExplanation": "Band 0 < 1 → score 60 (raw 1)"
+        },
+        {
+          "id": "governance_alerts",
+          "name": "Governance alerts",
+          "weight": 0.025,
+          "unit": "alerts in 12mo",
+          "direction": "lower_better",
+          "rawValue": 1,
+          "subScore": 50,
+          "available": true,
+          "rubricExplanation": "Band 0 < 1 → score 50 (raw 1)"
+        }
+      ]
+    }
+  ],
+  "drivers": {
+    "positive": [
+      {
+        "subBucketId": "revenue_concentration",
+        "subBucketName": "% revenue concentration",
+        "bucketName": "Exposure Risk",
+        "weight": 0.06,
+        "subScore": 100,
+        "contribution": 3
+      },
+      {
+        "subBucketId": "dependency_criticality",
+        "subBucketName": "Dependency criticality",
+        "bucketName": "Exposure Risk",
+        "weight": 0.04,
+        "subScore": 75,
+        "contribution": 1
+      },
+      {
+        "subBucketId": "rating_change_delta",
+        "subBucketName": "Rating change (Δ only, last 12mo)",
+        "bucketName": "Early Warning Signals",
+        "weight": 0.0375,
+        "subScore": 60,
+        "contribution": 0.375
+      }
+    ],
+    "negative": [
+      {
+        "subBucketId": "invoice_aging",
+        "subBucketName": "Invoice aging (% > 60 days)",
+        "bucketName": "Payment Behavior",
+        "weight": 0.1,
+        "subScore": 10,
+        "contribution": -4
+      },
+      {
+        "subBucketId": "payment_delays_frequency",
+        "subBucketName": "Payment delays frequency",
+        "bucketName": "Payment Behavior",
+        "weight": 0.07,
+        "subScore": 10,
+        "contribution": -2.8000000000000003
+      },
+      {
+        "subBucketId": "cheque_bounce",
+        "subBucketName": "Cheque bounce / failed payments",
+        "bucketName": "Payment Behavior",
+        "weight": 0.05,
+        "subScore": 15,
+        "contribution": -1.75
+      }
+    ]
+  },
+  "recommendations": [
+    "Restrict exposure to maximum 5% of total portfolio",
+    "Require monthly review and updated financials",
+    "Mandate advance payment or partial deposits",
+    "Consider credit insurance for receivables",
+    "Not eligible for unsecured SCF financing"
+  ],
+  "inputSnapshot": {
+    "dso_trend": 88,
+    "invoice_aging": 0.34,
+    "payment_delays_frequency": 0.55,
+    "cheque_bounce": 2,
+    "revenue_trend": -0.08,
+    "profitability": 0.02,
+    "liquidity": 1.05,
+    "revenue_concentration": 0.08,
+    "dependency_criticality": 2,
+    "gst_defaults": 2,
+    "nclt_litigation": 1,
+    "payment_intent_pattern": 35,
+    "responsiveness_followups": 0.42,
+    "negotiation_behavior": 2,
+    "dispute_frequency": 3,
+    "transparency": 2,
+    "governance_quality": 48,
+    "regulatory_violations": 1,
+    "industry_downturn": 4,
+    "negative_news": 4,
+    "rating_change_delta": 1,
+    "governance_alerts": 1
+  }
+}

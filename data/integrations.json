@@ -1,0 +1,116 @@
+[
+  {
+    "id": "sap",
+    "kind": "erp",
+    "name": "SAP S/4HANA",
+    "status": "disconnected",
+    "appliesTo": [
+      "supplier",
+      "customer"
+    ]
+  },
+  {
+    "id": "netsuite",
+    "kind": "erp",
+    "name": "Oracle NetSuite",
+    "status": "disconnected",
+    "appliesTo": [
+      "supplier",
+      "customer"
+    ]
+  },
+  {
+    "id": "tally",
+    "kind": "erp",
+    "name": "Tally Prime",
+    "status": "disconnected",
+    "appliesTo": [
+      "supplier",
+      "customer"
+    ]
+  },
+  {
+    "id": "zoho_books",
+    "kind": "erp",
+    "name": "Zoho Books",
+    "status": "disconnected",
+    "appliesTo": [
+      "supplier",
+      "customer"
+    ]
+  },
+  {
+    "id": "dynamics_erp",
+    "kind": "erp",
+    "name": "Microsoft Dynamics 365",
+    "status": "disconnected",
+    "appliesTo": [
+      "supplier",
+      "customer"
+    ]
+  },
+  {
+    "id": "busy",
+    "kind": "erp",
+    "name": "Busy",
+    "status": "disconnected",
+    "appliesTo": [
+      "supplier",
+      "customer"
+    ]
+  },
+  {
+    "id": "salesforce",
+    "kind": "crm",
+    "name": "Salesforce",
+    "status": "disconnected",
+    "appliesTo": [
+      "customer"
+    ]
+  },
+  {
+    "id": "hubspot",
+    "kind": "crm",
+    "name": "HubSpot",
+    "status": "disconnected",
+    "appliesTo": [
+      "customer"
+    ]
+  },
+  {
+    "id": "zoho_crm",
+    "kind": "crm",
+    "name": "Zoho CRM",
+    "status": "disconnected",
+    "appliesTo": [
+      "customer"
+    ]
+  },
+  {
+    "id": "dynamics_crm",
+    "kind": "crm",
+    "name": "Microsoft Dynamics CRM",
+    "status": "disconnected",
+    "appliesTo": [
+      "customer"
+    ]
+  },
+  {
+    "id": "pipedrive",
+    "kind": "crm",
+    "name": "Pipedrive",
+    "status": "disconnected",
+    "appliesTo": [
+      "customer"
+    ]
+  },
+  {
+    "id": "freshsales",
+    "kind": "crm",
+    "name": "Freshsales",
+    "status": "disconnected",
+    "appliesTo": [
+      "customer"
+    ]
+  }
+]

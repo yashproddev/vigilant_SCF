@@ -1,0 +1,80 @@
+{
+  "id": "cp_acme_steel",
+  "type": "supplier",
+  "legalName": "Acme Steel Industries Limited",
+  "shortName": "Acme Steel",
+  "pan": "AABCA1234X",
+  "gstin": "27AABCA1234X1Z5",
+  "cin": "L27100MH1985PLC012345",
+  "sector": "Steel & Metals",
+  "region": "Maharashtra",
+  "relationshipStartDate": "2022-04-15",
+  "invitedAt": "2025-11-20T10:00:00Z",
+  "invitedBy": "user_yash",
+  "status": "evaluated",
+  "metadata": {
+    "tier1": true,
+    "criticalSupplier": true,
+    "annualSpend": 450000000
+  },
+  "commercialSupplier": {
+    "currentAP": 48500000,
+    "trailing12MonthSpend": 450000000,
+    "paymentTermsDays": 45,
+    "spendBreakdown": [
+      {
+        "category": "Hot-rolled coils",
+        "department": "Plant Ops",
+        "amount": 225000000
+      },
+      {
+        "category": "Cold-rolled sheets",
+        "department": "Plant Ops",
+        "amount": 120000000
+      },
+      {
+        "category": "Galvanized steel",
+        "department": "Plant Ops",
+        "amount": 65000000
+      },
+      {
+        "category": "Tubes & pipes",
+        "department": "Maintenance",
+        "amount": 30000000
+      },
+      {
+        "category": "Specialty alloys",
+        "department": "R&D",
+        "amount": 10000000
+      }
+    ]
+  },
+  "inputs": {
+    "revenue_growth_trend": 0.12,
+    "ebitda_margin_trend": 0.14,
+    "leverage": 1.8,
+    "working_capital": 1.85,
+    "delivery_delays": 0.018,
+    "order_fulfillment_rate": 0.97,
+    "capacity_dependency": 3,
+    "gst_defaults": 0,
+    "mca_compliance": 96,
+    "nclt_exposure": 0,
+    "procurement_concentration": 0.18,
+    "alternatives_availability": 3,
+    "responsiveness_tat": 6,
+    "communication_quality": 4,
+    "issue_resolution_efficiency": 0.91,
+    "contract_adherence": 0.96,
+    "dispute_frequency": 1,
+    "environmental_compliance": 3,
+    "social_risk": 0,
+    "governance_quality": 82,
+    "regulatory_violations": 0,
+    "industry_cyclicality": 3,
+    "commodity_exposure": 4,
+    "negative_news": 1,
+    "rating_downgrade": 0,
+    "auditor_resignation": 0
+  }
+}

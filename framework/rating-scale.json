@@ -1,0 +1,107 @@
+{
+  "id": "riskdora-credit-scale",
+  "name": "RiskDora Risk Score Rating",
+  "notation": "CRISIL-style long-term scale",
+  "notches": [
+    { "rating": "AAA",  "min": 90, "max": 100, "tier": "highest_safety",   "color": "high",        "verbalLabel": "Highest safety" },
+    { "rating": "AA+",  "min": 85, "max": 89,  "tier": "highest_safety",   "color": "high",        "verbalLabel": "Highest safety" },
+    { "rating": "AA",   "min": 80, "max": 84,  "tier": "highest_safety",   "color": "high",        "verbalLabel": "Highest safety" },
+    { "rating": "AA-",  "min": 75, "max": 79,  "tier": "highest_safety",   "color": "high",        "verbalLabel": "Highest safety" },
+    { "rating": "A+",   "min": 70, "max": 74,  "tier": "high_safety",      "color": "high-medium", "verbalLabel": "High safety" },
+    { "rating": "A",    "min": 65, "max": 69,  "tier": "high_safety",      "color": "high-medium", "verbalLabel": "High safety" },
+    { "rating": "A-",   "min": 60, "max": 64,  "tier": "high_safety",      "color": "high-medium", "verbalLabel": "High safety" },
+    { "rating": "BBB+", "min": 55, "max": 59,  "tier": "adequate_safety",  "color": "medium",      "verbalLabel": "Adequate safety" },
+    { "rating": "BBB",  "min": 50, "max": 54,  "tier": "adequate_safety",  "color": "medium",      "verbalLabel": "Adequate safety" },
+    { "rating": "BBB-", "min": 45, "max": 49,  "tier": "adequate_safety",  "color": "medium",      "verbalLabel": "Adequate safety (investment-grade floor)" },
+    { "rating": "BB+",  "min": 40, "max": 44,  "tier": "speculative",      "color": "medium-low",  "verbalLabel": "Speculative" },
+    { "rating": "BB",   "min": 35, "max": 39,  "tier": "speculative",      "color": "medium-low",  "verbalLabel": "Speculative" },
+    { "rating": "BB-",  "min": 30, "max": 34,  "tier": "speculative",      "color": "medium-low",  "verbalLabel": "Speculative" },
+    { "rating": "B+",   "min": 25, "max": 29,  "tier": "high_risk",        "color": "low",         "verbalLabel": "High risk" },
+    { "rating": "B",    "min": 20, "max": 24,  "tier": "high_risk",        "color": "low",         "verbalLabel": "High risk" },
+    { "rating": "B-",   "min": 15, "max": 19,  "tier": "high_risk",        "color": "low",         "verbalLabel": "High risk" },
+    { "rating": "C",    "min": 5,  "max": 14,  "tier": "substantial_risk", "color": "low",         "verbalLabel": "Substantial risk" },
+    { "rating": "D",    "min": 0,  "max": 4,   "tier": "default",          "color": "low",         "verbalLabel": "Default / distressed" }
+  ],
+  "actionTiers": {
+    "highest_safety": {
+      "label": "Highest safety",
+      "summary": "Preferred counterparty. Lowest probability of default.",
+      "recommendations": [
+        "Approve standard payment terms with no enhanced controls",
+        "Eligible for full SCF financing programs at lowest tier",
+        "Increase exposure ceiling if business growth supports it",
+        "Annual review cadence is sufficient"
+      ]
+    },
+    "high_safety": {
+      "label": "High safety",
+      "summary": "Strong counterparty with low risk. Approve with light monitoring.",
+      "recommendations": [
+        "Approve standard terms with quarterly check-ins",
+        "Eligible for SCF financing at standard rates",
+        "Monitor concentration if exposure exceeds 20% of bucket",
+        "Light enhanced due diligence at renewal"
+      ]
+    },
+    "adequate_safety": {
+      "label": "Adequate safety",
+      "summary": "Acceptable risk at the investment-grade floor. Some caution warranted.",
+      "recommendations": [
+        "Require enhanced documentation (recent financials, GST filings)",
+        "Cap concentration at 15% of total exposure for this counterparty",
+        "Shorten payment terms by 15 days vs. standard",
+        "Quarterly review with watchlist tag"
+      ]
+    },
+    "speculative": {
+      "label": "Speculative",
+      "summary": "Below investment grade. Material risk of loss; restrict exposure.",
+      "recommendations": [
+        "Restrict exposure to maximum 5% of total portfolio",
+        "Require monthly review and updated financials",
+        "Mandate advance payment or partial deposits",
+        "Consider credit insurance for receivables",
+        "Not eligible for unsecured SCF financing"
+      ]
+    },
+    "high_risk": {
+      "label": "High risk",
+      "summary": "High default probability. Require collateral or guarantees.",
+      "recommendations": [
+        "Escalate to senior credit committee for any new exposure",
+        "Demand collateral, bank guarantee, or personal guarantee",
+        "Limit to advance-payment or COD basis",
+        "Weekly monitoring; document early-warning triggers",
+        "Begin contingency sourcing for critical supplies"
+      ]
+    },
+    "substantial_risk": {
+      "label": "Substantial risk",
+      "summary": "Severely impaired counterparty. Block new exposure; plan exit.",
+      "recommendations": [
+        "Block all new exposure immediately",
+        "Initiate wind-down of existing relationship",
+        "Recover outstanding receivables aggressively",
+        "Notify legal and compliance teams",
+        "Activate alternative supplier / customer contracts"
+      ]
+    },
+    "default": {
+      "label": "Default / distressed",
+      "summary": "Counterparty in default or distressed state. Cease relationship; legal action required.",
+      "recommendations": [
+        "Cease all commercial activity immediately",
+        "Engage legal counsel for receivables recovery",
+        "Submit claim to insolvency proceedings if applicable",
+        "Write down exposure per accounting policy",
+        "Document case file for future credit decisions"
+      ]
+    }
+  },
+  "confidenceTiers": [
+    { "id": "high",         "min": 0.80, "label": "High confidence",  "description": "Coverage ≥ 80%. Score is reliable."},
+    { "id": "partial",      "min": 0.60, "label": "Partial coverage", "description": "Coverage 60–80%. Review identified data gaps."},
+    { "id": "low",          "min": 0.40, "label": "Low confidence",   "description": "Coverage 40–60%. Score directional only; significant gaps."},
+    { "id": "insufficient", "min": 0.00, "label": "Insufficient data", "description": "Coverage < 40%. Score withheld; data-gap report only."}
+  ]
+}

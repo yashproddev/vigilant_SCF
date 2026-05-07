@@ -1,0 +1,462 @@
+{
+  "id": "ev_1777992125548",
+  "counterpartyId": "cp_bharat_auto",
+  "framework": "supplier-recurrent",
+  "evaluatedAt": "2026-05-05T14:42:05.548Z",
+  "overallScore": 59,
+  "rating": "BBB+",
+  "ratingColor": "medium",
+  "actionTier": "adequate_safety",
+  "actionTierLabel": "Adequate safety",
+  "coveragePct": 1,
+  "confidenceTier": "high",
+  "coldStart": false,
+  "buckets": [
+    {
+      "id": "financial_health",
+      "name": "Financial Health",
+      "weight": 0.28,
+      "effectiveWeight": 0.27999999999999997,
+      "score": 62,
+      "subBuckets": [
+        {
+          "id": "revenue_growth_trend",
+          "name": "Revenue growth trend",
+          "weight": 0.07,
+          "unit": "% YoY",
+          "direction": "higher_better",
+          "rawValue": 0.04,
+          "subScore": 60,
+          "available": true,
+          "rubricExplanation": "Linear scale -0.2–0.2 → score 60 (raw 0.04)"
+        },
+        {
+          "id": "ebitda_margin_trend",
+          "name": "EBITDA / margin trend",
+          "weight": 0.07,
+          "unit": "% margin",
+          "direction": "higher_better",
+          "rawValue": 0.07,
+          "subScore": 65,
+          "available": true,
+          "rubricExplanation": "Band 0.05 < 0.1 → score 65 (raw 0.07)"
+        },
+        {
+          "id": "leverage",
+          "name": "Leverage (Debt/EBITDA)",
+          "weight": 0.07,
+          "unit": "ratio (x)",
+          "direction": "lower_better",
+          "rawValue": 3.2,
+          "subScore": 60,
+          "available": true,
+          "rubricExplanation": "Band 2.5 < 4 → score 60 (raw 3.2)"
+        },
+        {
+          "id": "working_capital",
+          "name": "Working capital / liquidity (current ratio)",
+          "weight": 0.07,
+          "unit": "current ratio",
+          "direction": "higher_better",
+          "rawValue": 1.35,
+          "subScore": 65,
+          "available": true,
+          "rubricExplanation": "Band 1.2 < 1.5 → score 65 (raw 1.35)"
+        }
+      ]
+    },
+    {
+      "id": "operational_reliability",
+      "name": "Operational Reliability",
+      "weight": 0.2,
+      "effectiveWeight": 0.19999999999999996,
+      "score": 53,
+      "subBuckets": [
+        {
+          "id": "delivery_delays",
+          "name": "Delivery delays (%)",
+          "weight": 0.08,
+          "unit": "% deliveries delayed",
+          "direction": "lower_better",
+          "rawValue": 0.06,
+          "subScore": 55,
+          "available": true,
+          "rubricExplanation": "Band 0.05 < 0.1 → score 55 (raw 0.06)"
+        },
+        {
+          "id": "order_fulfillment_rate",
+          "name": "Order fulfillment rate (%)",
+          "weight": 0.06,
+          "unit": "%",
+          "direction": "higher_better",
+          "rawValue": 0.93,
+          "subScore": 55,
+          "available": true,
+          "rubricExplanation": "Band 0.9 < 0.95 → score 55 (raw 0.93)"
+        },
+        {
+          "id": "capacity_dependency",
+          "name": "Capacity dependency / single-plant risk",
+          "weight": 0.06,
+          "unit": "0–10 risk score",
+          "direction": "lower_better",
+          "rawValue": 5,
+          "subScore": 50,
+          "available": true,
+          "rubricExplanation": "Band 4 < 6 → score 50 (raw 5)"
+        }
+      ]
+    },
+    {
+      "id": "compliance_regulatory",
+      "name": "Compliance & Regulatory",
+      "weight": 0.12,
+      "effectiveWeight": 0.11999999999999997,
+      "score": 80,
+      "subBuckets": [
+        {
+          "id": "gst_defaults",
+          "name": "GST filing / defaults",
+          "weight": 0.04,
+          "unit": "defaults in 12 months",
+          "direction": "lower_better",
+          "rawValue": 1,
+          "subScore": 70,
+          "available": true,
+          "rubricExplanation": "Band 0 < 1 → score 70 (raw 1)"
+        },
+        {
+          "id": "mca_compliance",
+          "name": "MCA compliance status",
+          "weight": 0.04,
+          "unit": "0–100 compliance score",
+          "direction": "higher_better",
+          "rawValue": 84,
+          "subScore": 70,
+          "available": true,
+          "rubricExplanation": "Band 80 < 95 → score 70 (raw 84)"
+        },
+        {
+          "id": "nclt_exposure",
+          "name": "Litigation / NCLT exposure",
+          "weight": 0.04,
+          "unit": "active cases",
+          "direction": "lower_better",
+          "rawValue": 0,
+          "subScore": 100,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0 → score 100 (raw 0)"
+        }
+      ]
+    },
+    {
+      "id": "dependency_risk",
+      "name": "Dependency Risk",
+      "weight": 0.1,
+      "effectiveWeight": 0.09999999999999998,
+      "score": 52,
+      "subBuckets": [
+        {
+          "id": "procurement_concentration",
+          "name": "% procurement concentration",
+          "weight": 0.06,
+          "unit": "% of total procurement from this vendor",
+          "direction": "lower_better",
+          "rawValue": 0.28,
+          "subScore": 40,
+          "available": true,
+          "rubricExplanation": "Band 0.25 < 0.5 → score 40 (raw 0.28)"
+        },
+        {
+          "id": "alternatives_availability",
+          "name": "Availability of alternatives",
+          "weight": 0.04,
+          "unit": "count of qualified alternates",
+          "direction": "higher_better",
+          "rawValue": 2,
+          "subScore": 70,
+          "available": true,
+          "rubricExplanation": "Band 1 < 2 → score 70 (raw 2)"
+        }
+      ]
+    },
+    {
+      "id": "behavioral_relationship",
+      "name": "Behavioral & Relationship",
+      "weight": 0.1,
+      "effectiveWeight": 0.09999999999999998,
+      "score": 52,
+      "subBuckets": [
+        {
+          "id": "responsiveness_tat",
+          "name": "Responsiveness (turnaround hours)",
+          "weight": 0.03,
+          "unit": "hours",
+          "direction": "lower_better",
+          "rawValue": 18,
+          "subScore": 60,
+          "available": true,
+          "rubricExplanation": "Band 12 < 24 → score 60 (raw 18)"
+        },
+        {
+          "id": "communication_quality",
+          "name": "Communication quality (1–5)",
+          "weight": 0.02,
+          "unit": "1–5",
+          "direction": "higher_better",
+          "rawValue": 3,
+          "subScore": 50,
+          "available": true,
+          "rubricExplanation": "Linear scale 1–5 → score 50 (raw 3)"
+        },
+        {
+          "id": "issue_resolution_efficiency",
+          "name": "Issue resolution within SLA (%)",
+          "weight": 0.02,
+          "unit": "% resolved on time",
+          "direction": "higher_better",
+          "rawValue": 0.78,
+          "subScore": 50,
+          "available": true,
+          "rubricExplanation": "Band 0.7 < 0.85 → score 50 (raw 0.78)"
+        },
+        {
+          "id": "contract_adherence",
+          "name": "Contract / SLA adherence",
+          "weight": 0.02,
+          "unit": "% SLAs met",
+          "direction": "higher_better",
+          "rawValue": 0.88,
+          "subScore": 50,
+          "available": true,
+          "rubricExplanation": "Band 0.8 < 0.9 → score 50 (raw 0.88)"
+        },
+        {
+          "id": "dispute_frequency",
+          "name": "Dispute frequency (per year)",
+          "weight": 0.01,
+          "unit": "disputes/year",
+          "direction": "lower_better",
+          "rawValue": 2,
+          "subScore": 40,
+          "available": true,
+          "rubricExplanation": "Band 1 < 2 → score 40 (raw 2)"
+        }
+      ]
+    },
+    {
+      "id": "esg",
+      "name": "ESG & Sustainability",
+      "weight": 0.05,
+      "effectiveWeight": 0.04999999999999999,
+      "score": 54,
+      "subBuckets": [
+        {
+          "id": "environmental_compliance",
+          "name": "Environmental compliance",
+          "weight": 0.0143,
+          "unit": "count of valid clearances",
+          "direction": "higher_better",
+          "rawValue": 1,
+          "subScore": 50,
+          "available": true,
+          "rubricExplanation": "Band 0 < 1 → score 50 (raw 1)"
+        },
+        {
+          "id": "social_risk",
+          "name": "Social risk (labor/safety incidents)",
+          "weight": 0.0107,
+          "unit": "incidents in 12mo",
+          "direction": "lower_better",
+          "rawValue": 1,
+          "subScore": 50,
+          "available": true,
+          "rubricExplanation": "Band 0 < 1 → score 50 (raw 1)"
+        },
+        {
+          "id": "governance_quality",
+          "name": "Governance quality",
+          "weight": 0.0143,
+          "unit": "0–100",
+          "direction": "higher_better",
+          "rawValue": 65,
+          "subScore": 65,
+          "available": true,
+          "rubricExplanation": "Linear scale 0–100 → score 65 (raw 65)"
+        },
+        {
+          "id": "regulatory_violations",
+          "name": "Regulatory violations",
+          "weight": 0.0107,
+          "unit": "violations in 12mo",
+          "direction": "lower_better",
+          "rawValue": 1,
+          "subScore": 50,
+          "available": true,
+          "rubricExplanation": "Band 0 < 1 → score 50 (raw 1)"
+        }
+      ]
+    },
+    {
+      "id": "market_industry",
+      "name": "Market & Industry",
+      "weight": 0.07,
+      "effectiveWeight": 0.06999999999999999,
+      "score": 25,
+      "subBuckets": [
+        {
+          "id": "industry_cyclicality",
+          "name": "Industry risk / cyclicality",
+          "weight": 0.035,
+          "unit": "1–5 cyclicality score",
+          "direction": "lower_better",
+          "rawValue": 4,
+          "subScore": 25,
+          "available": true,
+          "rubricExplanation": "Linear scale 5–1 → score 25 (raw 4)"
+        },
+        {
+          "id": "commodity_exposure",
+          "name": "Commodity / input cost exposure",
+          "weight": 0.035,
+          "unit": "1–5 exposure score",
+          "direction": "lower_better",
+          "rawValue": 4,
+          "subScore": 25,
+          "available": true,
+          "rubricExplanation": "Linear scale 5–1 → score 25 (raw 4)"
+        }
+      ]
+    },
+    {
+      "id": "early_warning_signals",
+      "name": "Early Warning Signals",
+      "weight": 0.08,
+      "effectiveWeight": 0.07999999999999999,
+      "score": 78,
+      "subBuckets": [
+        {
+          "id": "negative_news",
+          "name": "Negative news sentiment (last 90d)",
+          "weight": 0.03,
+          "unit": "negative articles",
+          "direction": "lower_better",
+          "rawValue": 3,
+          "subScore": 40,
+          "available": true,
+          "rubricExplanation": "Band 2 < 5 → score 40 (raw 3)"
+        },
+        {
+          "id": "rating_downgrade",
+          "name": "Rating downgrade (last 12mo)",
+          "weight": 0.025,
+          "unit": "notches downgraded",
+          "direction": "lower_better",
+          "rawValue": 0,
+          "subScore": 100,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0 → score 100 (raw 0)"
+        },
+        {
+          "id": "auditor_resignation",
+          "name": "Auditor resignation / governance flag",
+          "weight": 0.025,
+          "unit": "events in 12mo",
+          "direction": "lower_better",
+          "rawValue": 0,
+          "subScore": 100,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0 → score 100 (raw 0)"
+        }
+      ]
+    }
+  ],
+  "drivers": {
+    "positive": [
+      {
+        "subBucketId": "nclt_exposure",
+        "subBucketName": "Litigation / NCLT exposure",
+        "bucketName": "Compliance & Regulatory",
+        "weight": 0.04,
+        "subScore": 100,
+        "contribution": 2
+      },
+      {
+        "subBucketId": "rating_downgrade",
+        "subBucketName": "Rating downgrade (last 12mo)",
+        "bucketName": "Early Warning Signals",
+        "weight": 0.025,
+        "subScore": 100,
+        "contribution": 1.25
+      },
+      {
+        "subBucketId": "auditor_resignation",
+        "subBucketName": "Auditor resignation / governance flag",
+        "bucketName": "Early Warning Signals",
+        "weight": 0.025,
+        "subScore": 100,
+        "contribution": 1.25
+      }
+    ],
+    "negative": [
+      {
+        "subBucketId": "industry_cyclicality",
+        "subBucketName": "Industry risk / cyclicality",
+        "bucketName": "Market & Industry",
+        "weight": 0.035,
+        "subScore": 25,
+        "contribution": -0.8750000000000001
+      },
+      {
+        "subBucketId": "commodity_exposure",
+        "subBucketName": "Commodity / input cost exposure",
+        "bucketName": "Market & Industry",
+        "weight": 0.035,
+        "subScore": 25,
+        "contribution": -0.8750000000000001
+      },
+      {
+        "subBucketId": "procurement_concentration",
+        "subBucketName": "% procurement concentration",
+        "bucketName": "Dependency Risk",
+        "weight": 0.06,
+        "subScore": 40,
+        "contribution": -0.6
+      }
+    ]
+  },
+  "recommendations": [
+    "Require enhanced documentation (recent financials, GST filings)",
+    "Cap concentration at 15% of total exposure for this counterparty",
+    "Shorten payment terms by 15 days vs. standard",
+    "Quarterly review with watchlist tag"
+  ],
+  "inputSnapshot": {
+    "revenue_growth_trend": 0.04,
+    "ebitda_margin_trend": 0.07,
+    "leverage": 3.2,
+    "working_capital": 1.35,
+    "delivery_delays": 0.06,
+    "order_fulfillment_rate": 0.93,
+    "capacity_dependency": 5,
+    "gst_defaults": 1,
+    "mca_compliance": 84,
+    "nclt_exposure": 0,
+    "procurement_concentration": 0.28,
+    "alternatives_availability": 2,
+    "responsiveness_tat": 18,
+    "communication_quality": 3,
+    "issue_resolution_efficiency": 0.78,
+    "contract_adherence": 0.88,
+    "dispute_frequency": 2,
+    "environmental_compliance": 1,
+    "social_risk": 1,
+    "governance_quality": 65,
+    "regulatory_violations": 1,
+    "industry_cyclicality": 4,
+    "commodity_exposure": 4,
+    "negative_news": 3,
+    "rating_downgrade": 0,
+    "auditor_resignation": 0
+  }
+}

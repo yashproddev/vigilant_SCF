@@ -1,0 +1,501 @@
+{
+  "id": "supplier-recurrent",
+  "name": "Supplier Recurrent Evaluation",
+  "counterpartyType": "supplier",
+  "stage": "recurrent",
+  "version": "1.0.0",
+  "notes": "Sub-weights within ESG and Market buckets scaled to reconcile to user-specified bucket weights. Total sub-weights = 1.00.",
+  "buckets": [
+    {
+      "id": "financial_health",
+      "name": "Financial Health",
+      "weight": 0.28,
+      "subBuckets": [
+        {
+          "id": "revenue_growth_trend",
+          "name": "Revenue growth trend",
+          "weight": 0.07,
+          "direction": "higher_better",
+          "unit": "% YoY",
+          "dataSources": ["MCA", "Tofler", "Tracxn"],
+          "requiresHistoryDays": 365,
+          "rubric": {
+            "type": "linear",
+            "min": -0.20,
+            "max": 0.20,
+            "minScore": 0,
+            "maxScore": 100
+          }
+        },
+        {
+          "id": "ebitda_margin_trend",
+          "name": "EBITDA / margin trend",
+          "weight": 0.07,
+          "direction": "higher_better",
+          "unit": "% margin",
+          "dataSources": ["MCA", "Tofler"],
+          "requiresHistoryDays": 365,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0,    "score": 10 },
+              { "max": 0.05, "score": 40 },
+              { "max": 0.10, "score": 65 },
+              { "max": 0.20, "score": 85 },
+              { "max": null, "score": 100 }
+            ]
+          }
+        },
+        {
+          "id": "leverage",
+          "name": "Leverage (Debt/EBITDA)",
+          "weight": 0.07,
+          "direction": "lower_better",
+          "unit": "ratio (x)",
+          "dataSources": ["MCA", "Credit bureaus"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 1.5, "score": 100 },
+              { "max": 2.5, "score": 85 },
+              { "max": 4.0, "score": 60 },
+              { "max": 6.0, "score": 35 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "working_capital",
+          "name": "Working capital / liquidity (current ratio)",
+          "weight": 0.07,
+          "direction": "higher_better",
+          "unit": "current ratio",
+          "dataSources": ["Financial statements"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 1.0, "score": 10 },
+              { "max": 1.2, "score": 40 },
+              { "max": 1.5, "score": 65 },
+              { "max": 2.0, "score": 85 },
+              { "max": null, "score": 100 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "operational_reliability",
+      "name": "Operational Reliability",
+      "weight": 0.20,
+      "subBuckets": [
+        {
+          "id": "delivery_delays",
+          "name": "Delivery delays (%)",
+          "weight": 0.08,
+          "direction": "lower_better",
+          "unit": "% deliveries delayed",
+          "dataSources": ["ERP", "logistics systems"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0.02, "score": 100 },
+              { "max": 0.05, "score": 80 },
+              { "max": 0.10, "score": 55 },
+              { "max": 0.20, "score": 25 },
+              { "max": null, "score": 5 }
+            ]
+          }
+        },
+        {
+          "id": "order_fulfillment_rate",
+          "name": "Order fulfillment rate (%)",
+          "weight": 0.06,
+          "direction": "higher_better",
+          "unit": "%",
+          "dataSources": ["ERP", "procurement systems"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0.80, "score": 5 },
+              { "max": 0.90, "score": 25 },
+              { "max": 0.95, "score": 55 },
+              { "max": 0.98, "score": 80 },
+              { "max": null, "score": 100 }
+            ]
+          }
+        },
+        {
+          "id": "capacity_dependency",
+          "name": "Capacity dependency / single-plant risk",
+          "weight": 0.06,
+          "direction": "lower_better",
+          "unit": "0–10 risk score",
+          "dataSources": ["Vendor disclosures", "audits"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 2,  "score": 100 },
+              { "max": 4,  "score": 75 },
+              { "max": 6,  "score": 50 },
+              { "max": 8,  "score": 25 },
+              { "max": null, "score": 5 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "compliance_regulatory",
+      "name": "Compliance & Regulatory",
+      "weight": 0.12,
+      "subBuckets": [
+        {
+          "id": "gst_defaults",
+          "name": "GST filing / defaults",
+          "weight": 0.04,
+          "direction": "lower_better",
+          "unit": "defaults in 12 months",
+          "dataSources": ["GST portal"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 70 },
+              { "max": 2, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "mca_compliance",
+          "name": "MCA compliance status",
+          "weight": 0.04,
+          "direction": "higher_better",
+          "unit": "0–100 compliance score",
+          "dataSources": ["MCA"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 60, "score": 10 },
+              { "max": 80, "score": 40 },
+              { "max": 95, "score": 70 },
+              { "max": null, "score": 100 }
+            ]
+          }
+        },
+        {
+          "id": "nclt_exposure",
+          "name": "Litigation / NCLT exposure",
+          "weight": 0.04,
+          "direction": "lower_better",
+          "unit": "active cases",
+          "dataSources": ["NCLT", "legal databases"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dependency_risk",
+      "name": "Dependency Risk",
+      "weight": 0.10,
+      "subBuckets": [
+        {
+          "id": "procurement_concentration",
+          "name": "% procurement concentration",
+          "weight": 0.06,
+          "direction": "lower_better",
+          "unit": "% of total procurement from this vendor",
+          "dataSources": ["Internal ERP"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0.10, "score": 100 },
+              { "max": 0.25, "score": 70 },
+              { "max": 0.50, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "alternatives_availability",
+          "name": "Availability of alternatives",
+          "weight": 0.04,
+          "direction": "higher_better",
+          "unit": "count of qualified alternates",
+          "dataSources": ["Procurement systems"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 10 },
+              { "max": 1, "score": 40 },
+              { "max": 2, "score": 70 },
+              { "max": null, "score": 100 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "behavioral_relationship",
+      "name": "Behavioral & Relationship",
+      "weight": 0.10,
+      "subBuckets": [
+        {
+          "id": "responsiveness_tat",
+          "name": "Responsiveness (turnaround hours)",
+          "weight": 0.03,
+          "direction": "lower_better",
+          "unit": "hours",
+          "dataSources": ["ERP logs", "email tracking"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 4,  "score": 100 },
+              { "max": 12, "score": 80 },
+              { "max": 24, "score": 60 },
+              { "max": 48, "score": 35 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "communication_quality",
+          "name": "Communication quality (1–5)",
+          "weight": 0.02,
+          "direction": "higher_better",
+          "unit": "1–5",
+          "dataSources": ["Internal feedback"],
+          "requiresHistoryDays": 90,
+          "rubric": { "type": "linear", "min": 1, "max": 5, "minScore": 0, "maxScore": 100 }
+        },
+        {
+          "id": "issue_resolution_efficiency",
+          "name": "Issue resolution within SLA (%)",
+          "weight": 0.02,
+          "direction": "higher_better",
+          "unit": "% resolved on time",
+          "dataSources": ["Ticketing systems"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0.70, "score": 20 },
+              { "max": 0.85, "score": 50 },
+              { "max": 0.95, "score": 75 },
+              { "max": null, "score": 100 }
+            ]
+          }
+        },
+        {
+          "id": "contract_adherence",
+          "name": "Contract / SLA adherence",
+          "weight": 0.02,
+          "direction": "higher_better",
+          "unit": "% SLAs met",
+          "dataSources": ["SLA systems"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0.80, "score": 15 },
+              { "max": 0.90, "score": 50 },
+              { "max": 0.98, "score": 75 },
+              { "max": null, "score": 100 }
+            ]
+          }
+        },
+        {
+          "id": "dispute_frequency",
+          "name": "Dispute frequency (per year)",
+          "weight": 0.01,
+          "direction": "lower_better",
+          "unit": "disputes/year",
+          "dataSources": ["Procurement / legal logs"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 70 },
+              { "max": 2, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "esg",
+      "name": "ESG & Sustainability",
+      "weight": 0.05,
+      "subBuckets": [
+        {
+          "id": "environmental_compliance",
+          "name": "Environmental compliance",
+          "weight": 0.0143,
+          "direction": "higher_better",
+          "unit": "count of valid clearances",
+          "dataSources": ["Pollution boards", "news"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 20 },
+              { "max": 1, "score": 50 },
+              { "max": 2, "score": 75 },
+              { "max": null, "score": 100 }
+            ]
+          }
+        },
+        {
+          "id": "social_risk",
+          "name": "Social risk (labor/safety incidents)",
+          "weight": 0.0107,
+          "direction": "lower_better",
+          "unit": "incidents in 12mo",
+          "dataSources": ["News", "audits"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 50 },
+              { "max": null, "score": 15 }
+            ]
+          }
+        },
+        {
+          "id": "governance_quality",
+          "name": "Governance quality",
+          "weight": 0.0143,
+          "direction": "higher_better",
+          "unit": "0–100",
+          "dataSources": ["MCA filings", "audit reports"],
+          "requiresHistoryDays": 0,
+          "rubric": { "type": "linear", "min": 0, "max": 100, "minScore": 0, "maxScore": 100 }
+        },
+        {
+          "id": "regulatory_violations",
+          "name": "Regulatory violations",
+          "weight": 0.0107,
+          "direction": "lower_better",
+          "unit": "violations in 12mo",
+          "dataSources": ["Legal databases", "news"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 50 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "market_industry",
+      "name": "Market & Industry",
+      "weight": 0.07,
+      "subBuckets": [
+        {
+          "id": "industry_cyclicality",
+          "name": "Industry risk / cyclicality",
+          "weight": 0.035,
+          "direction": "lower_better",
+          "unit": "1–5 cyclicality score",
+          "dataSources": ["CRISIL", "ICRA"],
+          "requiresHistoryDays": 0,
+          "rubric": { "type": "linear", "min": 5, "max": 1, "minScore": 0, "maxScore": 100 }
+        },
+        {
+          "id": "commodity_exposure",
+          "name": "Commodity / input cost exposure",
+          "weight": 0.035,
+          "direction": "lower_better",
+          "unit": "1–5 exposure score",
+          "dataSources": ["Industry reports"],
+          "requiresHistoryDays": 0,
+          "rubric": { "type": "linear", "min": 5, "max": 1, "minScore": 0, "maxScore": 100 }
+        }
+      ]
+    },
+    {
+      "id": "early_warning_signals",
+      "name": "Early Warning Signals",
+      "weight": 0.08,
+      "subBuckets": [
+        {
+          "id": "negative_news",
+          "name": "Negative news sentiment (last 90d)",
+          "weight": 0.03,
+          "direction": "lower_better",
+          "unit": "negative articles",
+          "dataSources": ["News APIs (GDELT)"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 2, "score": 70 },
+              { "max": 5, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "rating_downgrade",
+          "name": "Rating downgrade (last 12mo)",
+          "weight": 0.025,
+          "direction": "lower_better",
+          "unit": "notches downgraded",
+          "dataSources": ["CRISIL", "ICRA"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 50 },
+              { "max": null, "score": 15 }
+            ]
+          }
+        },
+        {
+          "id": "auditor_resignation",
+          "name": "Auditor resignation / governance flag",
+          "weight": 0.025,
+          "direction": "lower_better",
+          "unit": "events in 12mo",
+          "dataSources": ["MCA", "news"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": null, "score": 20 }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

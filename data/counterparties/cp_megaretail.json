@@ -1,0 +1,50 @@
+{
+  "id": "cp_megaretail",
+  "type": "customer",
+  "legalName": "MegaRetail Distribution Pvt Ltd",
+  "shortName": "MegaRetail",
+  "pan": "AAFCM3456R",
+  "gstin": "06AAFCM3456R1ZP",
+  "cin": "U51900HR2010PTC034567",
+  "sector": "Retail Distribution",
+  "region": "Haryana",
+  "relationshipStartDate": "2021-11-10",
+  "invitedAt": "2025-10-15T11:00:00Z",
+  "invitedBy": "user_yash",
+  "status": "evaluated",
+  "metadata": {
+    "keyAccount": true,
+    "annualRevenue": 280000000
+  },
+  "commercialCustomer": {
+    "currentAR": 46000000,
+    "creditLimit": 80000000,
+    "creditUsed": 52000000,
+    "daysCreditOutstanding": 52,
+    "paymentTermsDays": 45
+  },
+  "inputs": {
+    "dso_trend": 52,
+    "invoice_aging": 0.12,
+    "payment_delays_frequency": 0.18,
+    "cheque_bounce": 0,
+    "revenue_trend": 0.09,
+    "profitability": 0.08,
+    "liquidity": 1.6,
+    "revenue_concentration": 0.14,
+    "dependency_criticality": 3,
+    "gst_defaults": 0,
+    "nclt_litigation": 0,
+    "payment_intent_pattern": 72,
+    "responsiveness_followups": 0.78,
+    "negotiation_behavior": 4,
+    "dispute_frequency": 1,
+    "transparency": 4,
+    "governance_quality": 75,
+    "regulatory_violations": 0,
+    "industry_downturn": 2,
+    "negative_news": 1,
+    "rating_change_delta": 0,
+    "governance_alerts": 0
+  }
+}

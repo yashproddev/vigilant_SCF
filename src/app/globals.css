@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  /* Vigilant dark palette — Bloomberg Terminal meets Linear */
+  --bg: #08090b;
+  --bg-elevated: #0e1014;
+  --bg-card: #12141a;
+  --bg-hover: #181b22;
+  --border: #1f2330;
+  --border-strong: #2a3040;
+  --text: #e6e8ee;
+  --text-muted: #8a93a6;
+  --text-dim: #555c6e;
+  --accent: #4ade80;
+  --accent-dim: #1f3a2a;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
+  --bucket-high: #4ade80;
+  --bucket-high-medium: #a3e635;
+  --bucket-medium: #fbbf24;
+  --bucket-medium-low: #fb923c;
+  --bucket-low: #f87171;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-card: var(--bg-card);
+  --color-bg-hover: var(--bg-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-dim: var(--text-dim);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.018) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+::selection { background: var(--accent); color: #000; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3a4258; }
+
+@keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+.pulse-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(74,222,128,0.08) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes fade-in-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in-up { animation: fade-in-up 0.4s ease-out forwards; }
+
+@keyframes slide-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+.slide-in { animation: slide-in 0.3s ease-out forwards; }
+
+.mono { font-family: var(--font-geist-mono), ui-monospace, monospace; }
+.text-balance { text-wrap: balance; }
+
+/* Card primitive */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Bucket / rating badges */
+.bucket {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-family: var(--font-geist-mono), monospace;
+}
+.bucket-high { background: rgba(74,222,128,0.12); color: var(--bucket-high); border: 1px solid rgba(74,222,128,0.25); }
+.bucket-high-medium { background: rgba(163,230,53,0.12); color: var(--bucket-high-medium); border: 1px solid rgba(163,230,53,0.25); }
+.bucket-medium { background: rgba(251,191,36,0.12); color: var(--bucket-medium); border: 1px solid rgba(251,191,36,0.25); }
+.bucket-medium-low { background: rgba(251,146,60,0.12); color: var(--bucket-medium-low); border: 1px solid rgba(251,146,60,0.25); }
+.bucket-low { background: rgba(248,113,113,0.12); color: var(--bucket-low); border: 1px solid rgba(248,113,113,0.25); }
+
+/* Print styles for PDF report */
+@media print {
+  body { background: white !important; color: #000 !important; background-image: none !important; }
+  .no-print { display: none !important; }
+  .print-page { break-after: page; }
+  .card { background: white !important; border: 1px solid #ddd !important; }
+  * { color: #000 !important; border-color: #ddd !important; }
+  .bucket-high { background: #d1fae5 !important; color: #065f46 !important; }
+  .bucket-high-medium { background: #ecfccb !important; color: #3f6212 !important; }
+  .bucket-medium { background: #fef3c7 !important; color: #92400e !important; }
+  .bucket-medium-low { background: #fed7aa !important; color: #9a3412 !important; }
+  .bucket-low { background: #fee2e2 !important; color: #991b1b !important; }
+}

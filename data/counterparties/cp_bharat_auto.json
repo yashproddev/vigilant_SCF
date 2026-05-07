@@ -1,0 +1,74 @@
+{
+  "id": "cp_bharat_auto",
+  "type": "supplier",
+  "legalName": "Bharat Auto Components Pvt Ltd",
+  "shortName": "Bharat Auto",
+  "pan": "AAACB5678P",
+  "gstin": "29AAACB5678P1ZQ",
+  "cin": "U34300KA2008PTC045678",
+  "sector": "Auto Components",
+  "region": "Karnataka",
+  "relationshipStartDate": "2023-08-01",
+  "invitedAt": "2025-12-05T14:30:00Z",
+  "invitedBy": "user_yash",
+  "status": "evaluated",
+  "metadata": {
+    "tier2": true,
+    "annualSpend": 120000000
+  },
+  "commercialSupplier": {
+    "currentAP": 14200000,
+    "trailing12MonthSpend": 120000000,
+    "paymentTermsDays": 60,
+    "spendBreakdown": [
+      {
+        "category": "Engine components",
+        "department": "Assembly Line A",
+        "amount": 52000000
+      },
+      {
+        "category": "Body panels",
+        "department": "Assembly Line B",
+        "amount": 33000000
+      },
+      {
+        "category": "Plastic mouldings",
+        "department": "Trim Shop",
+        "amount": 21000000
+      },
+      {
+        "category": "Wiring harness",
+        "department": "Electrical",
+        "amount": 14000000
+      }
+    ]
+  },
+  "inputs": {
+    "revenue_growth_trend": 0.04,
+    "ebitda_margin_trend": 0.07,
+    "leverage": 3.2,
+    "working_capital": 1.35,
+    "delivery_delays": 0.06,
+    "order_fulfillment_rate": 0.93,
+    "capacity_dependency": 5,
+    "gst_defaults": 1,
+    "mca_compliance": 84,
+    "nclt_exposure": 0,
+    "procurement_concentration": 0.28,
+    "alternatives_availability": 2,
+    "responsiveness_tat": 18,
+    "communication_quality": 3,
+    "issue_resolution_efficiency": 0.78,
+    "contract_adherence": 0.88,
+    "dispute_frequency": 2,
+    "environmental_compliance": 1,
+    "social_risk": 1,
+    "governance_quality": 65,
+    "regulatory_violations": 1,
+    "industry_cyclicality": 4,
+    "commodity_exposure": 4,
+    "negative_news": 3,
+    "rating_downgrade": 0,
+    "auditor_resignation": 0
+  }
+}

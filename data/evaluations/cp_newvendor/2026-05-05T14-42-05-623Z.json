@@ -1,0 +1,292 @@
+{
+  "id": "ev_1777992125623",
+  "counterpartyId": "cp_newvendor",
+  "framework": "supplier-onboarding",
+  "evaluatedAt": "2026-05-05T14:42:05.623Z",
+  "overallScore": 81,
+  "rating": "AA",
+  "ratingColor": "high",
+  "actionTier": "highest_safety",
+  "actionTierLabel": "Highest safety",
+  "coveragePct": 0.7665,
+  "confidenceTier": "partial",
+  "coldStart": true,
+  "buckets": [
+    {
+      "id": "financial_health",
+      "name": "Financial Health",
+      "weight": 0.467,
+      "effectiveWeight": 0.467,
+      "score": 75,
+      "subBuckets": [
+        {
+          "id": "revenue_growth_trend",
+          "name": "Revenue growth trend",
+          "weight": 0.11675,
+          "unit": "% YoY",
+          "direction": "higher_better",
+          "rawValue": 0.08,
+          "subScore": null,
+          "available": false,
+          "reason": "cold_start",
+          "rubricExplanation": "Cold-start: requires 365d of history; relationship is 65d old."
+        },
+        {
+          "id": "ebitda_margin_trend",
+          "name": "EBITDA / margin trend",
+          "weight": 0.11675,
+          "unit": "% margin",
+          "direction": "higher_better",
+          "rawValue": 0.06,
+          "subScore": null,
+          "available": false,
+          "reason": "cold_start",
+          "rubricExplanation": "Cold-start: requires 365d of history; relationship is 65d old."
+        },
+        {
+          "id": "leverage",
+          "name": "Leverage (Debt/EBITDA)",
+          "weight": 0.11675,
+          "unit": "ratio (x)",
+          "direction": "lower_better",
+          "rawValue": 2.4,
+          "subScore": 85,
+          "available": true,
+          "rubricExplanation": "Band 1.5 < 2.5 → score 85 (raw 2.4)"
+        },
+        {
+          "id": "working_capital",
+          "name": "Working capital / liquidity (current ratio)",
+          "weight": 0.11675,
+          "unit": "current ratio",
+          "direction": "higher_better",
+          "rawValue": 1.4,
+          "subScore": 65,
+          "available": true,
+          "rubricExplanation": "Band 1.2 < 1.5 → score 65 (raw 1.4)"
+        }
+      ]
+    },
+    {
+      "id": "compliance_regulatory",
+      "name": "Compliance & Regulatory",
+      "weight": 0.2,
+      "effectiveWeight": 0.2,
+      "score": 90,
+      "subBuckets": [
+        {
+          "id": "gst_defaults",
+          "name": "GST filing / defaults",
+          "weight": 0.06666666666666667,
+          "unit": "defaults in 12 months",
+          "direction": "lower_better",
+          "rawValue": 0,
+          "subScore": 100,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0 → score 100 (raw 0)"
+        },
+        {
+          "id": "mca_compliance",
+          "name": "MCA compliance status",
+          "weight": 0.06666666666666667,
+          "unit": "0–100 compliance score",
+          "direction": "higher_better",
+          "rawValue": 90,
+          "subScore": 70,
+          "available": true,
+          "rubricExplanation": "Band 80 < 95 → score 70 (raw 90)"
+        },
+        {
+          "id": "nclt_exposure",
+          "name": "Litigation / NCLT exposure",
+          "weight": 0.06666666666666667,
+          "unit": "active cases",
+          "direction": "lower_better",
+          "rawValue": 0,
+          "subScore": 100,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0 → score 100 (raw 0)"
+        }
+      ]
+    },
+    {
+      "id": "early_warning_signals",
+      "name": "Early Warning Signals",
+      "weight": 0.133,
+      "effectiveWeight": 0.133,
+      "score": 100,
+      "subBuckets": [
+        {
+          "id": "negative_news",
+          "name": "Negative news sentiment (last 90d)",
+          "weight": 0.049875,
+          "unit": "negative articles",
+          "direction": "lower_better",
+          "rawValue": 0,
+          "subScore": 100,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0 → score 100 (raw 0)"
+        },
+        {
+          "id": "rating_downgrade",
+          "name": "Rating downgrade (last 12mo)",
+          "weight": 0.0415625,
+          "unit": "notches downgraded",
+          "direction": "lower_better",
+          "rawValue": 0,
+          "subScore": 100,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0 → score 100 (raw 0)"
+        },
+        {
+          "id": "auditor_resignation",
+          "name": "Auditor resignation / governance flag",
+          "weight": 0.0415625,
+          "unit": "events in 12mo",
+          "direction": "lower_better",
+          "rawValue": 0,
+          "subScore": 100,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0 → score 100 (raw 0)"
+        }
+      ]
+    },
+    {
+      "id": "market_industry",
+      "name": "Market & Industry",
+      "weight": 0.117,
+      "effectiveWeight": 0.117,
+      "score": 62,
+      "subBuckets": [
+        {
+          "id": "industry_cyclicality",
+          "name": "Industry risk / cyclicality",
+          "weight": 0.058499999999999996,
+          "unit": "1–5 cyclicality score",
+          "direction": "lower_better",
+          "rawValue": 3,
+          "subScore": 50,
+          "available": true,
+          "rubricExplanation": "Linear scale 5–1 → score 50 (raw 3)"
+        },
+        {
+          "id": "commodity_exposure",
+          "name": "Commodity / input cost exposure",
+          "weight": 0.058499999999999996,
+          "unit": "1–5 exposure score",
+          "direction": "lower_better",
+          "rawValue": 2,
+          "subScore": 75,
+          "available": true,
+          "rubricExplanation": "Linear scale 5–1 → score 75 (raw 2)"
+        }
+      ]
+    },
+    {
+      "id": "esg",
+      "name": "ESG & Sustainability",
+      "weight": 0.083,
+      "effectiveWeight": 0.083,
+      "score": 84,
+      "subBuckets": [
+        {
+          "id": "environmental_compliance",
+          "name": "Environmental compliance",
+          "weight": 0.023738,
+          "unit": "count of valid clearances",
+          "direction": "higher_better",
+          "rawValue": 2,
+          "subScore": 75,
+          "available": true,
+          "rubricExplanation": "Band 1 < 2 → score 75 (raw 2)"
+        },
+        {
+          "id": "social_risk",
+          "name": "Social risk (labor/safety incidents)",
+          "weight": 0.017761999999999997,
+          "unit": "incidents in 12mo",
+          "direction": "lower_better",
+          "rawValue": 0,
+          "subScore": 100,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0 → score 100 (raw 0)"
+        },
+        {
+          "id": "governance_quality",
+          "name": "Governance quality",
+          "weight": 0.023738,
+          "unit": "0–100",
+          "direction": "higher_better",
+          "rawValue": 70,
+          "subScore": 70,
+          "available": true,
+          "rubricExplanation": "Linear scale 0–100 → score 70 (raw 70)"
+        },
+        {
+          "id": "regulatory_violations",
+          "name": "Regulatory violations",
+          "weight": 0.017761999999999997,
+          "unit": "violations in 12mo",
+          "direction": "lower_better",
+          "rawValue": 0,
+          "subScore": 100,
+          "available": true,
+          "rubricExplanation": "Band ≤ 0 → score 100 (raw 0)"
+        }
+      ]
+    }
+  ],
+  "drivers": {
+    "positive": [
+      {
+        "subBucketId": "leverage",
+        "subBucketName": "Leverage (Debt/EBITDA)",
+        "bucketName": "Financial Health",
+        "weight": 0.11675,
+        "subScore": 85,
+        "contribution": 4.086250000000001
+      },
+      {
+        "subBucketId": "gst_defaults",
+        "subBucketName": "GST filing / defaults",
+        "bucketName": "Compliance & Regulatory",
+        "weight": 0.06666666666666667,
+        "subScore": 100,
+        "contribution": 3.3333333333333335
+      },
+      {
+        "subBucketId": "nclt_exposure",
+        "subBucketName": "Litigation / NCLT exposure",
+        "bucketName": "Compliance & Regulatory",
+        "weight": 0.06666666666666667,
+        "subScore": 100,
+        "contribution": 3.3333333333333335
+      }
+    ],
+    "negative": []
+  },
+  "recommendations": [
+    "Approve standard payment terms with no enhanced controls",
+    "Eligible for full SCF financing programs at lowest tier",
+    "Increase exposure ceiling if business growth supports it",
+    "Annual review cadence is sufficient"
+  ],
+  "inputSnapshot": {
+    "revenue_growth_trend": 0.08,
+    "ebitda_margin_trend": 0.06,
+    "leverage": 2.4,
+    "working_capital": 1.4,
+    "gst_defaults": 0,
+    "mca_compliance": 90,
+    "nclt_exposure": 0,
+    "negative_news": 0,
+    "rating_downgrade": 0,
+    "auditor_resignation": 0,
+    "industry_cyclicality": 3,
+    "commodity_exposure": 2,
+    "environmental_compliance": 2,
+    "social_risk": 0,
+    "governance_quality": 70,
+    "regulatory_violations": 0
+  }
+}

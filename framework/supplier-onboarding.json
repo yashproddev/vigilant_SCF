@@ -1,0 +1,16 @@
+{
+  "id": "supplier-onboarding",
+  "name": "Supplier Onboarding Evaluation",
+  "counterpartyType": "supplier",
+  "stage": "onboarding",
+  "version": "1.0.0",
+  "extends": "supplier-recurrent",
+  "notes": "Reuses recurrent sub-buckets but excludes history-dependent buckets (Operational Reliability, Dependency Risk, Behavioral & Relationship). Bucket weights re-normalized pro-rata to sum to 1.00.",
+  "includedBuckets": [
+    { "id": "financial_health",      "weight": 0.467 },
+    { "id": "compliance_regulatory", "weight": 0.200 },
+    { "id": "early_warning_signals", "weight": 0.133 },
+    { "id": "market_industry",       "weight": 0.117 },
+    { "id": "esg",                   "weight": 0.083 }
+  ]
+}

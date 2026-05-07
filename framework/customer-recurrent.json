@@ -1,0 +1,405 @@
+{
+  "id": "customer-recurrent",
+  "name": "Customer Recurrent Evaluation",
+  "counterpartyType": "customer",
+  "stage": "recurrent",
+  "version": "1.0.0",
+  "notes": "Sub-weights within Early Warning Signals scaled to reconcile to user-specified bucket weight (0.10). Total sub-weights = 1.00.",
+  "buckets": [
+    {
+      "id": "payment_behavior",
+      "name": "Payment Behavior",
+      "weight": 0.32,
+      "subBuckets": [
+        {
+          "id": "dso_trend",
+          "name": "DSO trend (days sales outstanding)",
+          "weight": 0.10,
+          "direction": "lower_better",
+          "unit": "days",
+          "dataSources": ["ERP", "Tally", "Zoho"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 30, "score": 100 },
+              { "max": 45, "score": 85 },
+              { "max": 60, "score": 65 },
+              { "max": 90, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "invoice_aging",
+          "name": "Invoice aging (% > 60 days)",
+          "weight": 0.10,
+          "direction": "lower_better",
+          "unit": "% of invoices > 60 days old",
+          "dataSources": ["ERP"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0.05, "score": 100 },
+              { "max": 0.15, "score": 70 },
+              { "max": 0.30, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "payment_delays_frequency",
+          "name": "Payment delays frequency",
+          "weight": 0.07,
+          "direction": "lower_better",
+          "unit": "% of invoices delayed",
+          "dataSources": ["ERP"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0.10, "score": 100 },
+              { "max": 0.25, "score": 70 },
+              { "max": 0.50, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "cheque_bounce",
+          "name": "Cheque bounce / failed payments",
+          "weight": 0.05,
+          "direction": "lower_better",
+          "unit": "events in 12mo",
+          "dataSources": ["Banking APIs"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 50 },
+              { "max": null, "score": 15 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "financial_strength",
+      "name": "Financial Strength",
+      "weight": 0.18,
+      "subBuckets": [
+        {
+          "id": "revenue_trend",
+          "name": "Revenue trend",
+          "weight": 0.06,
+          "direction": "higher_better",
+          "unit": "% YoY",
+          "dataSources": ["MCA", "Tofler", "Tracxn"],
+          "requiresHistoryDays": 365,
+          "rubric": { "type": "linear", "min": -0.20, "max": 0.20, "minScore": 0, "maxScore": 100 }
+        },
+        {
+          "id": "profitability",
+          "name": "Profitability (EBITDA / PAT margin)",
+          "weight": 0.06,
+          "direction": "higher_better",
+          "unit": "% margin",
+          "dataSources": ["MCA filings"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0,    "score": 10 },
+              { "max": 0.05, "score": 30 },
+              { "max": 0.10, "score": 55 },
+              { "max": 0.15, "score": 80 },
+              { "max": null, "score": 100 }
+            ]
+          }
+        },
+        {
+          "id": "liquidity",
+          "name": "Liquidity / cash flow (current ratio)",
+          "weight": 0.06,
+          "direction": "higher_better",
+          "unit": "current ratio",
+          "dataSources": ["Financials"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 1.0, "score": 10 },
+              { "max": 1.2, "score": 40 },
+              { "max": 1.5, "score": 65 },
+              { "max": 2.0, "score": 85 },
+              { "max": null, "score": 100 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exposure_risk",
+      "name": "Exposure Risk",
+      "weight": 0.10,
+      "subBuckets": [
+        {
+          "id": "revenue_concentration",
+          "name": "% revenue concentration",
+          "weight": 0.06,
+          "direction": "lower_better",
+          "unit": "% of total revenue from this customer",
+          "dataSources": ["CRM", "ERP"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0.10, "score": 100 },
+              { "max": 0.25, "score": 70 },
+              { "max": 0.50, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "dependency_criticality",
+          "name": "Dependency criticality",
+          "weight": 0.04,
+          "direction": "lower_better",
+          "unit": "1–5",
+          "dataSources": ["Internal assessment"],
+          "requiresHistoryDays": 0,
+          "rubric": { "type": "linear", "min": 5, "max": 1, "minScore": 0, "maxScore": 100 }
+        }
+      ]
+    },
+    {
+      "id": "compliance_legal",
+      "name": "Compliance & Legal",
+      "weight": 0.10,
+      "subBuckets": [
+        {
+          "id": "gst_defaults",
+          "name": "GST defaults",
+          "weight": 0.04,
+          "direction": "lower_better",
+          "unit": "defaults in 12mo",
+          "dataSources": ["GST portal"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 70 },
+              { "max": 2, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "nclt_litigation",
+          "name": "Litigation / NCLT",
+          "weight": 0.06,
+          "direction": "lower_better",
+          "unit": "active cases",
+          "dataSources": ["NCLT", "legal databases"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "behavioral_relationship",
+      "name": "Behavioral & Relationship",
+      "weight": 0.10,
+      "subBuckets": [
+        {
+          "id": "payment_intent_pattern",
+          "name": "Payment intent pattern",
+          "weight": 0.04,
+          "direction": "higher_better",
+          "unit": "0–100 internal score",
+          "dataSources": ["ERP patterns"],
+          "requiresHistoryDays": 90,
+          "rubric": { "type": "linear", "min": 0, "max": 100, "minScore": 0, "maxScore": 100 }
+        },
+        {
+          "id": "responsiveness_followups",
+          "name": "Responsiveness to follow-ups",
+          "weight": 0.02,
+          "direction": "higher_better",
+          "unit": "% responded within 48h",
+          "dataSources": ["CRM logs"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0.50, "score": 10 },
+              { "max": 0.70, "score": 40 },
+              { "max": 0.90, "score": 70 },
+              { "max": null, "score": 100 }
+            ]
+          }
+        },
+        {
+          "id": "negotiation_behavior",
+          "name": "Negotiation behavior",
+          "weight": 0.01,
+          "direction": "higher_better",
+          "unit": "1–5",
+          "dataSources": ["Sales feedback"],
+          "requiresHistoryDays": 90,
+          "rubric": { "type": "linear", "min": 1, "max": 5, "minScore": 0, "maxScore": 100 }
+        },
+        {
+          "id": "dispute_frequency",
+          "name": "Dispute frequency",
+          "weight": 0.02,
+          "direction": "lower_better",
+          "unit": "disputes/year",
+          "dataSources": ["ERP / legal logs"],
+          "requiresHistoryDays": 90,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 70 },
+              { "max": 2, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "transparency",
+          "name": "Transparency",
+          "weight": 0.01,
+          "direction": "higher_better",
+          "unit": "1–5",
+          "dataSources": ["Internal notes"],
+          "requiresHistoryDays": 0,
+          "rubric": { "type": "linear", "min": 1, "max": 5, "minScore": 0, "maxScore": 100 }
+        }
+      ]
+    },
+    {
+      "id": "esg",
+      "name": "ESG & Sustainability",
+      "weight": 0.05,
+      "subBuckets": [
+        {
+          "id": "governance_quality",
+          "name": "Governance quality",
+          "weight": 0.02,
+          "direction": "higher_better",
+          "unit": "0–100",
+          "dataSources": ["MCA", "audit reports"],
+          "requiresHistoryDays": 0,
+          "rubric": { "type": "linear", "min": 0, "max": 100, "minScore": 0, "maxScore": 100 }
+        },
+        {
+          "id": "regulatory_violations",
+          "name": "Regulatory violations",
+          "weight": 0.03,
+          "direction": "lower_better",
+          "unit": "violations in 12mo",
+          "dataSources": ["Legal", "news"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 50 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "market_industry",
+      "name": "Market & Industry",
+      "weight": 0.05,
+      "subBuckets": [
+        {
+          "id": "industry_downturn",
+          "name": "Industry downturn risk",
+          "weight": 0.05,
+          "direction": "lower_better",
+          "unit": "1–5",
+          "dataSources": ["CRISIL", "ICRA"],
+          "requiresHistoryDays": 0,
+          "rubric": { "type": "linear", "min": 5, "max": 1, "minScore": 0, "maxScore": 100 }
+        }
+      ]
+    },
+    {
+      "id": "early_warning_signals",
+      "name": "Early Warning Signals",
+      "weight": 0.10,
+      "subBuckets": [
+        {
+          "id": "negative_news",
+          "name": "Negative news sentiment",
+          "weight": 0.0375,
+          "direction": "lower_better",
+          "unit": "negative articles last 90d",
+          "dataSources": ["News APIs"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 2, "score": 70 },
+              { "max": 5, "score": 40 },
+              { "max": null, "score": 10 }
+            ]
+          }
+        },
+        {
+          "id": "rating_change_delta",
+          "name": "Rating change (Δ only, last 12mo)",
+          "weight": 0.0375,
+          "direction": "lower_better",
+          "unit": "absolute notches changed",
+          "dataSources": ["CRISIL", "ICRA"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 60 },
+              { "max": 2, "score": 25 },
+              { "max": null, "score": 5 }
+            ]
+          }
+        },
+        {
+          "id": "governance_alerts",
+          "name": "Governance alerts",
+          "weight": 0.025,
+          "direction": "lower_better",
+          "unit": "alerts in 12mo",
+          "dataSources": ["MCA", "news"],
+          "requiresHistoryDays": 0,
+          "rubric": {
+            "type": "banded",
+            "bands": [
+              { "max": 0, "score": 100 },
+              { "max": 1, "score": 50 },
+              { "max": null, "score": 15 }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

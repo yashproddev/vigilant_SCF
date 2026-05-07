@@ -1,0 +1,16 @@
+{
+  "id": "customer-onboarding",
+  "name": "Customer Onboarding Evaluation",
+  "counterpartyType": "customer",
+  "stage": "onboarding",
+  "version": "1.0.0",
+  "extends": "customer-recurrent",
+  "notes": "Reuses recurrent sub-buckets but excludes history-dependent buckets (Payment Behavior, Exposure Risk, Behavioral & Relationship). Bucket weights re-normalized pro-rata to sum to 1.00.",
+  "includedBuckets": [
+    { "id": "financial_strength",    "weight": 0.375 },
+    { "id": "compliance_legal",      "weight": 0.208 },
+    { "id": "early_warning_signals", "weight": 0.208 },
+    { "id": "esg",                   "weight": 0.104 },
+    { "id": "market_industry",       "weight": 0.104 }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "cp_smallbuyer",
+  "type": "customer",
+  "legalName": "SmallBuyer Traders & Co",
+  "shortName": "SmallBuyer",
+  "pan": "AAJCS7777T",
+  "gstin": "33AAJCS7777T1ZQ",
+  "cin": "U51100TN2018PTC123987",
+  "sector": "Trading",
+  "region": "Tamil Nadu",
+  "relationshipStartDate": "2024-02-20",
+  "invitedAt": "2026-01-12T16:00:00Z",
+  "invitedBy": "user_yash",
+  "status": "evaluated",
+  "metadata": {
+    "watchlist": true
+  },
+  "commercialCustomer": {
+    "currentAR": 8800000,
+    "creditLimit": 10000000,
+    "creditUsed": 9500000,
+    "daysCreditOutstanding": 88,
+    "paymentTermsDays": 30
+  },
+  "inputs": {
+    "dso_trend": 88,
+    "invoice_aging": 0.34,
+    "payment_delays_frequency": 0.55,
+    "cheque_bounce": 2,
+    "revenue_trend": -0.08,
+    "profitability": 0.02,
+    "liquidity": 1.05,
+    "revenue_concentration": 0.08,
+    "dependency_criticality": 2,
+    "gst_defaults": 2,
+    "nclt_litigation": 1,
+    "payment_intent_pattern": 35,
+    "responsiveness_followups": 0.42,
+    "negotiation_behavior": 2,
+    "dispute_frequency": 3,
+    "transparency": 2,
+    "governance_quality": 48,
+    "regulatory_violations": 1,
+    "industry_downturn": 4,
+    "negative_news": 4,
+    "rating_change_delta": 1,
+    "governance_alerts": 1
+  }
+}
